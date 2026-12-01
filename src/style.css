@@ -1,0 +1,101 @@
+/* Fonte local (Share Tech Mono, licença OFL) — funciona sem internet */
+@font-face{font-family:'Share Tech Mono';src:url('../assets/fonts/share-tech-mono.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+:root{color-scheme:dark;font-family:'Share Tech Mono',monospace;background:#05060d;color:#dce6ff}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#05060d}canvas{display:block}
+.overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(3,5,14,.82);backdrop-filter:blur(7px)}
+.title-screen{background:#070b18 url('../assets/title-room.png') center/cover no-repeat;align-items:stretch;justify-items:stretch;overflow:hidden}
+.title-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,7,17,.92) 0%,rgba(5,8,20,.68) 35%,rgba(4,7,17,.08) 72%,rgba(3,5,12,.38) 100%),linear-gradient(0deg,rgba(3,5,13,.72),transparent 34%,rgba(3,5,13,.18));pointer-events:none}
+.title-screen:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(174,212,255,.22) 4px,transparent 5px);mix-blend-mode:screen}
+.title-menu{position:relative;z-index:1;align-self:center;width:min(540px,44vw);margin-left:clamp(30px,7vw,112px);padding:26px 30px 24px;border-left:2px solid #73f7c5;background:linear-gradient(90deg,rgba(5,13,27,.82),rgba(5,10,23,.38),transparent);box-shadow:-14px 0 38px rgba(54,219,191,.12)}
+.title-menu h1{font-size:clamp(38px,5vw,72px);letter-spacing:5px;margin:14px 0 5px;text-shadow:0 0 20px #778cff88}.title-menu h1 span{color:#73f7c5}.tagline{line-height:1.6;color:#bbc5df;font-size:13px;max-width:410px}
+.main-menu{display:grid;gap:3px;margin:26px 0 22px;width:min(360px,100%)}.menu-item{position:relative;text-align:left;padding:8px 12px;background:transparent;border:1px solid transparent;color:#b8c8e9;font:inherit;font-size:15px;letter-spacing:1px;cursor:pointer;transition:.16s}.menu-item span{display:inline-block;width:20px;color:#73f7c5}.menu-item:hover,.menu-item.active{color:#effffb;background:rgba(67,209,184,.14);border-color:#477e85;text-shadow:0 0 9px #73f7c5}.menu-item.active span{color:#73f7c5}.signal-readout{display:flex;flex-direction:column;gap:5px;padding-top:13px;border-top:1px solid #496075;color:#9aabc9;font-size:11px;letter-spacing:1px}.signal-readout b{color:#ffb36b;font-weight:normal}.menu-hint{display:block;margin-top:22px;color:#687b9f;font-size:10px;letter-spacing:.5px}.title-status,.title-interact{position:absolute;z-index:2;top:22px;padding:7px 11px;border:1px solid #506474;background:rgba(6,14,25,.68);color:#b9c7d8;font-size:12px;letter-spacing:1px;box-shadow:0 0 12px #23394c66}.title-status{left:30px}.title-interact{right:30px}.title-interact span{margin-left:6px;color:#c8d0df}.status-dot{display:inline-block;width:9px;height:9px;margin-right:8px;border:2px solid #73f7c5;transform:rotate(45deg);box-shadow:0 0 8px #73f7c5}
+.hidden{display:none!important}.panel{width:min(560px,92vw);padding:34px;border:1px solid #6666a5;background:linear-gradient(145deg,#11172b,#080b17);box-shadow:0 0 45px #5264a533}
+.eyebrow{color:#8e9bdb;letter-spacing:3px;font-size:11px}.intro h1{font-size:clamp(38px,8vw,66px);letter-spacing:5px;margin:18px 0}.intro h1 span{color:#8c7dff}.intro p{line-height:1.6;color:#b9c2df}.intro ul{line-height:2.1;padding-left:20px;color:#aeb9d9}.intro button{margin:16px 0;padding:14px 20px;width:100%;background:#8c7dff;color:#090b16;border:0;font:inherit;font-weight:bold;cursor:pointer}.intro button:hover{background:#b2aaff}.intro small{display:block;color:#697493;text-align:center}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 5px #000}.hud-top,.hud-bottom{position:absolute;left:22px;right:22px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:1px}.hud-top{top:18px;color:#b9c7f4}.hud-bottom{bottom:18px;color:#9ca9cb}#objective{position:absolute;top:55px;left:22px;font-size:12px;color:#c7d2ff}#prompt{position:absolute;bottom:75px;left:0;right:0;text-align:center;color:#d6dcff;font-size:14px}.crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#c5caff;font-size:20px;opacity:.7}
+.desktop{width:min(900px,94vw);height:min(590px,88vh);background:#17264c;border:2px solid #aab8e9;box-shadow:0 0 60px #7188ff55;position:relative;color:#edf2ff}.desktop header{height:34px;background:linear-gradient(90deg,#6c79b8,#252f5c);display:flex;align-items:center;justify-content:space-between;padding:0 10px}.desktop header button{background:#20294d;color:white;border:1px solid #aab8e9;font-size:20px;cursor:pointer}.desktop-icons{display:flex;gap:22px;padding:22px}.desktop-icons button{background:none;border:0;color:#fff;font-family:inherit;font-size:24px;cursor:pointer;display:grid;gap:7px;text-shadow:0 2px 4px #000}.desktop-icons small{font:11px 'Share Tech Mono',monospace;color:#e1e8ff}.app-window{position:absolute;left:27%;top:24%;width:65%;height:58%;background:#0a1020;border:1px solid #9aa9dc;box-shadow:8px 8px 0 #080c1b}.window-title{padding:8px;background:#384b83;color:#fff}.window-content{padding:18px;line-height:1.7;font-size:14px}.window-content .muted{color:#8290b8}.window-content button{font:inherit;color:#dce6ff;background:#1c2a4a;border:1px solid #6175ad;padding:8px;margin:4px;cursor:pointer}.window-content input{background:#050914;border:1px solid #6474a4;color:#9dffb4;padding:8px;width:75%;font:inherit}.desktop footer{position:absolute;bottom:0;left:0;right:0;padding:8px;background:#27365f;display:flex;justify-content:space-between;font-size:11px}#toast{position:fixed;left:50%;bottom:55px;transform:translateX(-50%);padding:10px 16px;background:#10172beF;border:1px solid #6878b9;color:#dce6ff;opacity:0;transition:opacity .25s;pointer-events:none;font-size:12px}#toast.show{opacity:1}
+@media(max-width:800px){.title-menu{width:calc(100% - 44px);margin:0 22px;padding:22px 20px}.title-status{left:18px}.title-interact{right:18px}.title-menu h1{font-size:clamp(34px,11vw,54px)}.tagline{font-size:11px}.menu-item{font-size:13px}.title-status,.title-interact{font-size:10px}.title-interact{display:none}}
+
+/* Correções de legibilidade, foco e janelas em telas pequenas. */
+.title-screen{overflow-y:auto}
+.title-menu h1{font-size:48px;letter-spacing:2px;overflow-wrap:anywhere}
+.menu-item:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #73f7c5;outline-offset:3px}
+.window-content{height:calc(100% - 40px);overflow:auto;overflow-wrap:anywhere}
+#file-content,#terminal-output{white-space:pre-wrap}
+#terminal-form{display:flex;flex-wrap:wrap;gap:4px}
+.window-content input{width:auto;flex:1;min-width:0}
+#toast{z-index:20;max-width:calc(100vw - 30px);width:max-content;text-align:center}
+.settings-panel{display:grid;gap:18px}
+.settings-panel h2{margin:0}
+.settings-panel button{font:inherit;padding:10px;border:1px solid #6175ad;background:#1c2a4a;color:#dce6ff;cursor:pointer}
+.settings-panel input[type=range]{width:100%}
+@media(max-width:800px){
+  .title-menu{margin-top:70px;margin-bottom:30px}
+  .title-menu h1{font-size:34px;letter-spacing:0}
+  .desktop{height:min(660px,92dvh)}
+  .desktop-icons{gap:12px;padding:16px;justify-content:space-around}
+  .app-window{left:4%;top:25%;width:92%;height:65%}
+  .window-content{padding:12px;font-size:13px}
+  .hud-bottom{gap:8px;flex-wrap:wrap;font-size:10px}
+  #objective{right:22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#inventory{position:absolute;top:55px;right:22px;font-size:12px;color:#73f7c5;text-align:right}
+@media(max-width:800px){#inventory{top:80px;left:22px;right:auto;text-align:left}}
+
+/* Bancada de hardware (minigame) */
+#bench-modal{z-index:8}
+.bench-panel{display:grid;gap:14px;width:min(620px,94vw);touch-action:none}
+.bench-panel h2{margin:0;letter-spacing:2px}
+.bench-panel .muted{margin:0;font-size:13px}
+.board{display:flex;gap:12px;justify-content:center;padding:26px 18px;border:1px solid #3f6b78;border-radius:6px;background:linear-gradient(180deg,#0b2a26,#07181a);box-shadow:inset 0 0 30px #000a}
+.slot{flex:1;min-width:0;height:96px;display:grid;place-items:end center;padding-bottom:8px;font:inherit;font-size:12px;letter-spacing:1px;color:#8fd9c4;background:repeating-linear-gradient(90deg,#10211f 0 6px,#16312d 6px 8px);border:1px solid #3f6b78;border-radius:3px;cursor:pointer;transition:.18s}
+.board.pci .slot{height:56px;place-items:center;max-width:none}
+.slot:hover,.slot:focus-visible{border-color:#73f7c5;box-shadow:0 0 14px #73f7c555}
+.slot.ok{border-color:#73f7c5;background:#14503f;box-shadow:0 0 20px #73f7c5}
+.slot.bad{border-color:#ff6b8b;background:#4a1626;animation:shake .4s}
+.board.pci{flex-direction:column}
+.bench-tray{display:flex;align-items:center;gap:16px;padding:12px 14px;border:1px dashed #5b6a99;min-height:74px}
+.bench-tray>span{font-size:11px;color:#7f8fba;letter-spacing:2px}
+.part{position:relative;z-index:2;padding:12px 18px;font:inherit;font-size:13px;letter-spacing:1px;color:#06251d;background:#73f7c5;border:2px solid #d7fff0;border-radius:3px;cursor:grab;touch-action:none;user-select:none}
+.part.pci{background:#ffb36b;border-color:#ffe2c2;color:#2b1704}
+.part.selected{box-shadow:0 0 0 3px #fff8,0 0 18px #73f7c5}
+.part.dragging{cursor:grabbing;box-shadow:0 10px 24px #000a}
+.part.hidden-part{visibility:hidden}
+#bench-msg{min-height:1.4em;margin:0;font-size:14px;color:#b8c8e9}
+#bench-msg.ok{color:#73f7c5}#bench-msg.bad{color:#ff7b9c}#bench-msg.warn{color:#ffb36b}
+#bench-cancel{font:inherit;padding:10px;border:1px solid #6175ad;background:#1c2a4a;color:#dce6ff;cursor:pointer}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:600px){.slot{height:78px;font-size:10px}}
+
+/* Controles de toque (só aparecem em celular/tablet, durante a exploração) */
+#touch-ui{display:none}
+body.touch.playing #touch-ui{display:block}
+body.touch .hud-bottom span:not(#status),body.touch .menu-hint,body.touch .title-interact,body.touch .crosshair{display:none}
+body.touch .hud-bottom{justify-content:flex-end}
+body.touch #prompt{bottom:130px}
+#stick{position:fixed;left:max(24px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));z-index:6;width:130px;height:130px;border-radius:50%;border:2px solid #73f7c566;background:radial-gradient(circle,#0b2a2655,#06121a99);touch-action:none;user-select:none}
+#stick-knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#73f7c5aa;border:2px solid #d7fff0;box-shadow:0 0 14px #73f7c588;pointer-events:none}
+#touch-interact,#touch-pause{position:fixed;z-index:6;font:inherit;color:#e8fff7;background:#0b2a26cc;border:2px solid #73f7c5;border-radius:50%;touch-action:manipulation;user-select:none}
+#touch-interact{right:max(28px,env(safe-area-inset-right));bottom:max(36px,env(safe-area-inset-bottom));width:84px;height:84px;font-size:30px;box-shadow:0 0 18px #73f7c566}
+#touch-interact:active{background:#14503f}
+#touch-pause{right:max(18px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:46px;height:46px;font-size:20px;border-color:#6175ad;background:#1c2a4acc}
+body.touch.playing #objective{right:80px}
+body.touch #inventory{top:auto;bottom:170px;left:24px;right:auto;text-align:left}
+body.touch .hud-top{right:76px}
+/* Telas baixas (celular em paisagem): menu compacto em 2 colunas, sem quebrar o título */
+@media(max-height:480px){
+  .title-menu{width:min(600px,68vw);margin-top:44px;margin-bottom:12px;padding:12px 18px}
+  .title-menu h1{font-size:30px;letter-spacing:1px;margin:6px 0 2px;white-space:nowrap}
+  .eyebrow{font-size:9px}
+  .tagline{margin:4px 0;font-size:11px}
+  .main-menu{grid-template-columns:1fr 1fr;margin:10px 0;width:100%}
+  .menu-item{padding:6px 8px;font-size:12px}
+  .signal-readout{display:none}
+  .title-status{top:8px;left:12px;padding:4px 8px;font-size:10px}
+}
+
+/* Aviso para girar o aparelho (só toque + retrato) */
+#rotate-hint{display:none}
+@media(orientation:portrait){
+  body.touch #rotate-hint{display:grid;place-items:center;position:fixed;inset:0;z-index:50;padding:30px;text-align:center;font-size:18px;line-height:1.6;background:#05060df2;color:#73f7c5}
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SIGNAL//ROOM — v0.6.0</title>
+  <meta name="description" content="SIGNAL//ROOM: exploração em primeira pessoa e investigação de uma rede misteriosa.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/share-tech-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="src/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="boot" class="overlay title-screen">
+    <div class="title-vignette"></div>
+    <section class="title-menu" aria-label="Menu principal">
+      <p class="eyebrow">SIGNAL//ROOM · SESSÃO LOCAL 01</p>
+      <h1>SIGNAL<span>//</span>ROOM</h1>
+      <p class="tagline">Um quarto. Várias máquinas. Uma conexão que não deveria existir.</p>
+      <nav class="main-menu">
+        <button id="start" class="menu-item active" data-action="start"><span>&gt;</span> NOVA SESSÃO</button>
+        <button class="menu-item" data-action="continue"><span>&nbsp;</span> CONTINUAR</button>
+        <button class="menu-item" data-action="settings"><span>&nbsp;</span> CONFIGURAÇÕES</button>
+        <button class="menu-item" data-action="files"><span>&nbsp;</span> INVESTIGAR ARQUIVOS</button>
+        <button class="menu-item" data-action="credits"><span>&nbsp;</span> CRÉDITOS</button>
+        <button class="menu-item" data-action="shutdown"><span>&nbsp;</span> DESLIGAR SISTEMA</button>
+      </nav>
+      <div class="signal-readout">
+        <span>CONEXÃO: <b>INSTÁVEL</b></span>
+        <span>SINAL DESCONHECIDO DETECTADO</span>
+      </div>
+      <small class="menu-hint">W/S selecionar · ENTER confirmar · mouse clicar</small>
+    </section>
+    <div class="title-status"><span class="status-dot"></span> VERIFICANDO CONEXÃO DO SERVIDOR</div>
+    <div class="title-interact">E <span>INTERAGIR</span></div>
+  </div>
+
+  <div id="hud">
+    <div class="hud-top"><span>SIGNAL//ROOM</span><span id="clock">22:17</span></div>
+    <div id="objective">OBJETIVO: Inspecione o PC-01 (Terminal Principal).</div>
+    <div id="inventory">INVENTÁRIO: vazio</div>
+    <div id="prompt"></div>
+    <div class="crosshair">+</div>
+    <div class="hud-bottom"><span>WASD mover</span><span>E interagir / pegar peça</span><span id="status">SISTEMA OFFLINE</span></div>
+  </div>
+
+  <div id="rotate-hint" role="alert">↻ Gire o aparelho para a horizontal para jogar</div>
+
+  <div id="touch-ui">
+    <div id="stick" aria-label="Joystick para andar"><div id="stick-knob"></div></div>
+    <button id="touch-interact" type="button" aria-label="Interagir">E</button>
+    <button id="touch-pause" type="button" aria-label="Pausar">☰</button>
+  </div>
+
+  <div id="computer" class="overlay hidden">
+    <section class="desktop">
+      <header><span id="pc-title">main_pc</span><button id="close" aria-label="Fechar computador">×</button></header>
+      <div class="desktop-icons">
+        <button data-app="files">▣<small>Arquivos</small></button>
+        <button data-app="terminal">⌘<small>Terminal</small></button>
+        <button data-app="network">⌁<small>Rede</small></button>
+        <button data-app="messages">✉<small>Mensagens</small></button>
+      </div>
+      <div id="app-window" class="app-window">
+        <div class="window-title">SISTEMA PRINCIPAL</div>
+        <div class="window-content">
+          <p>Bem-vindo, operador.</p>
+          <p>Há 3 dispositivos detectados na rede local.</p>
+          <p class="muted">Selecione um aplicativo na área de trabalho.</p>
+        </div>
+      </div>
+      <footer><span>● LOCAL</span><span id="desktop-clock">22:17 · 12/06/1998</span></footer>
+    </section>
+  </div>
+
+  <div id="settings" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <section class="panel settings-panel">
+      <h2 id="settings-title">CONFIGURAÇÕES</h2>
+      <label for="volume">Volume da música do menu</label>
+      <input id="volume" type="range" min="0" max="1" step="0.05" value="0.25">
+      <label><input id="mute" type="checkbox"> Silenciar música</label>
+      <button id="settings-close">VOLTAR</button>
+    </section>
+  </div>
+
+  <div id="bench-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="bench-title">
+    <section class="panel bench-panel">
+      <p class="eyebrow">BANCADA DE HARDWARE</p>
+      <h2 id="bench-title">PLACA-MÃE</h2>
+      <p id="bench-hint" class="muted"></p>
+      <div id="bench-board" class="board"></div>
+      <div class="bench-tray"><span>BANDEJA</span><button id="bench-part" class="part" type="button"></button></div>
+      <p id="bench-msg" role="status" aria-live="polite"></p>
+      <button id="bench-cancel" type="button">CANCELAR (ESC)</button>
+    </section>
+  </div>
+
+  <audio id="lobby-audio" src="assets/audio/lobby-signal-lofi.mp3" loop preload="none"></audio>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
